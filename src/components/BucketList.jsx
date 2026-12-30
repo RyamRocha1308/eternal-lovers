@@ -10,6 +10,7 @@ export default function BucketList({ content, tone }) {
   const [text, setText] = useState('');
   const [editing, setEditing] = useState(null); // { id, texto }
   const [confirmId, setConfirmId] = useState(null);
+  const [gerir, setGerir] = useState(false); // mostra editar e excluir
   const [showSug, setShowSug] = useState(false);
 
   const items = [...content.bucketList, ...extras]
@@ -84,7 +85,7 @@ export default function BucketList({ content, tone }) {
                   <input type="checkbox" checked={done.includes(i.id)} onChange={() => toggle(i.id)} />
                   <span>{i.texto}</span>
                 </label>
-                {confirmId === i.id ? (
+                {!gerir ? null : confirmId === i.id ? (
                   <>
                     <button className="icon-btn danger" data-tip="Toque para confirmar" onClick={() => remove(i.id)}>
                       Excluir?
@@ -141,9 +142,22 @@ export default function BucketList({ content, tone }) {
           Adicionar
         </button>
       </form>
-      <button className="btn ghost" onClick={send}>
-        Enviar pro meu amor
-      </button>
+      <div className="row">
+        <button className="btn ghost" onClick={send}>
+          Enviar pro meu amor
+        </button>
+        <button
+          className="btn ghost"
+          aria-pressed={gerir}
+          onClick={() => {
+            setGerir(!gerir);
+            setEditing(null);
+            setConfirmId(null);
+          }}
+        >
+          {gerir ? 'Pronto' : 'Editar lista'}
+        </button>
+      </div>
     </Section>
   );
 }

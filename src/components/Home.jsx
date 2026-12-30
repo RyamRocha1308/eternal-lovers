@@ -115,7 +115,6 @@ export function NossoTempo({ content, tone }) {
   const now = useNow();
   const start = new Date(site.inicioRelacionamento);
   const t = diffParts(start, now);
-  const dayPct = ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100;
   const units = [
     [t.anos === 1 ? 'ano' : 'anos', t.anos],
     ['meses', t.meses],
@@ -134,10 +133,6 @@ export function NossoTempo({ content, tone }) {
             <span>{label}</span>
           </div>
         ))}
-      </div>
-      <div className="tide" role="img" aria-label={`Maré do dia: ${Math.round(dayPct)}% do dia já passou`}>
-        <div style={{ width: dayPct + '%' }} />
-        <span>maré do dia</span>
       </div>
       <div className="cards">
         {nextMilestones(start, now).map((m) => {

@@ -29,6 +29,8 @@ export default function Dock({ tideMode, setTideMode, site, musicas }) {
   const [music, setMusic] = useState(false);
   const [menu, setMenu] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [oculto, setOculto] = useState(false);
+  const [aqui, setAqui] = useState('home');
 
   // o som só liga quando ela toca no botão (política dos navegadores)
   useEffect(() => {
@@ -36,9 +38,15 @@ export default function Dock({ tideMode, setTideMode, site, musicas }) {
   }, [sound]);
 
   useEffect(() => {
+    let antes = scrollY;
     const on = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       setProgress(max > 0 ? scrollY / max : 0);
+      // desce: sai da frente; sobe, começo ou fim da página: volta
+      const d = scrollY - antes;
+      if (scrollY < 80 || max - scrollY < 80) setOculto(false);
+      else if (Math.abs(d) > 6) setOculto(d > 0);
+      antes = scrollY;
     };
     on();
     addEventListener('scroll', on, { passive: true });
@@ -51,6 +59,11 @@ export default function Dock({ tideMode, setTideMode, site, musicas }) {
     setTideMode(k);
     toast(`Clima: ${nome}`);
   };
+  const abrirMenu = () => {
+    const passou = SECOES.filter(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight / 2);
+    setAqui(passou[passou.length - 1]?.[0] ?? 'home');
+    setMenu(true);
+  };
   const ir = (id) => {
     setMenu(false);
     // espera a janela fechar e liberar a rolagem
@@ -60,8 +73,8 @@ export default function Dock({ tideMode, setTideMode, site, musicas }) {
   return (
     <>
       <div className="progresso" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
-      <nav className="dock" aria-label="Controles">
-        <button className="dock-menu" onClick={() => setMenu(true)} aria-haspopup="dialog">
+      <nav className={'dock' + (oculto ? ' oculto' : '')} aria-label="Controles">
+        <button className="dock-menu" onClick={abrirMenu} aria-haspopup="dialog">
           <Icon name="menu" />
           Menu
         </button>
@@ -87,9 +100,9 @@ export default function Dock({ tideMode, setTideMode, site, musicas }) {
         </button>
       </nav>
       {menu && (
-        <Modal label="Menu" onClose={() => setMenu(false)} className="menu-card">
+        <Modal label="Menu" onClose={() => setMenu(false)} className="menu-card" tone="night">
           <header>
-            <h3>Para onde?</h3>
+            <h3>Eternal Lovers</h3>
             <button className="icon-btn" onClick={() => setMenu(false)} aria-label="Fechar">
               <Icon name="fechar" />
             </button>
@@ -97,7 +110,7 @@ export default function Dock({ tideMode, setTideMode, site, musicas }) {
           <ul>
             {SECOES.map(([id, nome]) => (
               <li key={id}>
-                <button onClick={() => ir(id)}>{nome}</button>
+                <button onClick={() => ir(id)} aria-current={id === aqui ? 'location' : undefined}>{nome}</button>
               </li>
             ))}
           </ul>

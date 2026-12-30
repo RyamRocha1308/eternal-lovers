@@ -58,11 +58,11 @@ export function useDialog(ref, onClose) {
   }, [ref]);
 }
 
-export function Modal({ label, onClose, className = '', children }) {
+export function Modal({ label, onClose, className = '', tone = 'day', children }) {
   const ref = useRef(null);
   useDialog(ref, onClose);
   return createPortal(
-    <div className="modal" data-tone="day" onClick={onClose}>
+    <div className="modal" data-tone={tone} onClick={onClose}>
       <article ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={'modal-card ' + className} onClick={(e) => e.stopPropagation()}>
         {children}
       </article>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Section, Photo, Icon, useDialog } from './ui.jsx';
 import { fotos } from '../fotos.js';
+import { reducedMotion } from '../lib.js';
 
 function Lightbox({ start, onClose }) {
   const [idx, setIdx] = useState(start);
@@ -62,25 +63,59 @@ function Lightbox({ start, onClose }) {
   );
 }
 
-const PRIMEIRAS = 16;
-
 export default function Galeria({ tone }) {
   const [idx, setIdx] = useState(null);
-  const [todas, setTodas] = useState(fotos.length <= PRIMEIRAS + 4);
+  const [atual, setAtual] = useState(0);
+  const film = useRef(null);
+  const raf = useRef(0);
+
+  // a foto mais perto do centro da tela é a "atual"
+  const onScroll = () => {
+    cancelAnimationFrame(raf.current);
+    raf.current = requestAnimationFrame(() => {
+      const el = film.current;
+      if (!el) return;
+      const meio = el.scrollLeft + el.clientWidth / 2;
+      let melhor = 0;
+      let menor = Infinity;
+      [...el.children].forEach((t, i) => {
+        const d = Math.abs(t.offsetLeft + t.offsetWidth / 2 - meio);
+        if (d < menor) [menor, melhor] = [d, i];
+      });
+      // nas pontas várias fotos cabem na tela: vale a primeira ou a última
+      if (el.scrollLeft < 2) melhor = 0;
+      if (el.scrollWidth - el.clientWidth - el.scrollLeft < 2) melhor = el.children.length - 1;
+      setAtual(melhor);
+    });
+  };
+  const ir = (i) => {
+    const el = film.current;
+    const t = el.children[i];
+    if (!t) return;
+    setAtual(i);
+    el.scrollTo({ left: t.offsetLeft + t.offsetWidth / 2 - el.clientWidth / 2, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  };
+
   return (
     <Section id="album" tone={tone} title="Um pouco de nós">
-      <div className="masonry">
-        {(todas ? fotos : fotos.slice(0, PRIMEIRAS)).map((f, i) => (
-          <button key={f.src} className="tile" onClick={() => setIdx(i)} aria-label={`Abrir foto ${i + 1}: ${f.legenda}`}>
+      <div className="film" ref={film} onScroll={onScroll}>
+        {fotos.map((f, i) => (
+          <button key={f.src} className="tile" style={{ '--r': f.w / f.h }} onClick={() => setIdx(i)} aria-label={`Abrir foto ${i + 1}: ${f.legenda}`}>
             <Photo src={f.src} alt="" width={f.w} height={f.h} />
           </button>
         ))}
       </div>
-      {!todas && (
-        <button className="btn ver-todas" onClick={() => setTodas(true)}>
-          Ver todas as {fotos.length} fotos
+      <div className="film-bar">
+        <button className="icon-btn" onClick={() => ir(atual - 1)} disabled={atual === 0} aria-label="Foto anterior">
+          <Icon name="esq" />
         </button>
-      )}
+        <span>
+          {atual + 1} de {fotos.length}
+        </span>
+        <button className="icon-btn" onClick={() => ir(atual + 1)} disabled={atual === fotos.length - 1} aria-label="Próxima foto">
+          <Icon name="dir" />
+        </button>
+      </div>
       {idx !== null && <Lightbox start={idx} onClose={() => setIdx(null)} />}
     </Section>
   );
