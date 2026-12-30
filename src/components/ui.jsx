@@ -30,11 +30,16 @@ let travas = 0;
 export function useDialog(ref, onClose) {
   const close = useRef(onClose);
   close.current = onClose;
+  // lido antes de a janela montar, senão um autoFocus dela já teria tomado o foco
+  const [antes] = useState(() => document.activeElement);
   useEffect(() => {
-    const antes = document.activeElement;
     const el = ref.current;
     if (!el.contains(document.activeElement)) el.focus();
-    if (++travas === 1) document.documentElement.classList.add('locked');
+    if (++travas === 1) {
+      // compensa a barra de rolagem que some, para a página não pular
+      document.body.style.paddingRight = innerWidth - document.documentElement.clientWidth + 'px';
+      document.documentElement.classList.add('locked');
+    }
     const onKey = (e) => {
       if (e.key === 'Escape') close.current();
       if (e.key !== 'Tab') return;
@@ -52,10 +57,13 @@ export function useDialog(ref, onClose) {
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
-      if (--travas === 0) document.documentElement.classList.remove('locked');
+      if (--travas === 0) {
+        document.documentElement.classList.remove('locked');
+        document.body.style.paddingRight = '';
+      }
       antes?.focus?.({ preventScroll: true });
     };
-  }, [ref]);
+  }, [ref, antes]);
 }
 
 export function Modal({ label, onClose, className = '', tone = 'day', children }) {

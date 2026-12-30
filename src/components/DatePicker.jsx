@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { dateKey as key, eventosDoAno } from '../datas.js';
+import { useDialog } from './ui.jsx';
 
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -15,16 +16,8 @@ export default function DatePicker({ value, inicio, extras, onConfirm, onClose }
   const [hour, setHour] = useState(value ? initial.getHours() : 18);
   const [minute, setMinute] = useState(value ? initial.getMinutes() : 0);
 
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [onClose]);
+  const ref = useRef(null);
+  useDialog(ref, onClose);
 
   const eventos = useMemo(() => eventosDoAno(view.getFullYear(), inicio ? new Date(inicio) : null, extras), [view, inicio, extras]);
   const first = view.getDay();
@@ -41,8 +34,8 @@ export default function DatePicker({ value, inicio, extras, onConfirm, onClose }
   const step = (setter, v, delta, max) => setter((v + delta + max) % max);
 
   return (
-    <div className="modal dp-modal" data-tone="day" role="dialog" aria-modal="true" aria-labelledby="dp-title" onClick={onClose}>
-      <div className="dp" onClick={(e) => e.stopPropagation()}>
+    <div className="modal dp-modal" data-tone="day" onClick={onClose}>
+      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="dp-title" className="dp" onClick={(e) => e.stopPropagation()}>
         <header className="dp-head">
           <h3 id="dp-title">Quando vai ser?</h3>
           <button type="button" className="dp-x" onClick={onClose} aria-label="Fechar">

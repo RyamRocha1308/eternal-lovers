@@ -23,13 +23,14 @@ export default function Memoria({ content, tone }) {
   const [recorde, setRecorde] = useLocalStorage('memoria-recorde', null); // { jogadas, seg }
   const espera = useRef(0);
   const pares = cartas.length / 2;
+  const completo = achadas.length === pares;
 
   useEffect(() => () => clearTimeout(espera.current), []);
   useEffect(() => {
-    if (!inicio || fim) return;
+    if (!inicio || completo) return;
     const t = setInterval(() => setSeg(Math.floor((Date.now() - inicio) / 1000)), 500);
     return () => clearInterval(t);
-  }, [inicio, fim]);
+  }, [inicio, completo]);
 
   const recomecar = () => {
     clearTimeout(espera.current);
