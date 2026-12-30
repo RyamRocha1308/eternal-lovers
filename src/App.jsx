@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import content from './content/content.json';
 import { useLocalStorage, fx } from './lib.js';
 import Portal from './components/Portal.jsx';
-import Home from './components/Home.jsx';
+import Home, { NossoTempo } from './components/Home.jsx';
+import SeteOndas from './components/SeteOndas.jsx';
 import Timeline from './components/Timeline.jsx';
 import Placar from './components/Placar.jsx';
 import Galeria from './components/Galeria.jsx';
+import Memoria from './components/Memoria.jsx';
 import Cartas from './components/Cartas.jsx';
 import Trilha from './components/Trilha.jsx';
 import Cupons from './components/Cupons.jsx';
@@ -14,22 +16,19 @@ import MatchPoint from './components/MatchPoint.jsx';
 import Effects from './components/Effects.jsx';
 import Dock from './components/Dock.jsx';
 
-function tideAuto() {
-  const h = new Date().getHours();
-  if (h >= 6 && h < 16) return 'dia';
-  if (h >= 16 && h < 19) return 'por-do-sol';
-  return 'noite';
-}
+// No automático, a página vai da meia-noite ao amanhecer conforme ela rola.
+const FIXO = { dia: 'day', 'por-do-sol': 'dawn', noite: 'night' };
 
 export default function App() {
   const [unlocked, setUnlocked] = useLocalStorage('unlocked', false);
   const [tideMode, setTideMode] = useLocalStorage('tide', 'auto');
   const [serving, setServing] = useState(false);
-  const tide = tideMode === 'auto' ? tideAuto() : tideMode;
+  const fixo = FIXO[tideMode];
+  const tone = (t) => fixo ?? t;
 
   useEffect(() => {
-    document.documentElement.dataset.tide = tide;
-  }, [tide]);
+    document.documentElement.dataset.tone = fixo ?? 'day';
+  }, [fixo]);
 
   // easter eggs de teclado: AMO, MAR, Konami
   useEffect(() => {
@@ -37,6 +36,7 @@ export default function App() {
     const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
     let kpos = 0;
     const onKey = (e) => {
+      if (!e.key || e.target.matches?.('input')) return;
       buf = (buf + e.key.toUpperCase()).slice(-3);
       if (buf === 'AMO') fx('rain', '💛');
       if (buf === 'MAR') fx('wave');
@@ -56,7 +56,8 @@ export default function App() {
     setTimeout(() => {
       setUnlocked(true);
       setServing(false);
-    }, 1400);
+      scrollTo(0, 0);
+    }, 1100);
   };
 
   return (
@@ -68,14 +69,23 @@ export default function App() {
         <>
           <main>
             <Home content={content} />
-            <Timeline content={content} />
-            <Placar content={content} />
-            <Galeria content={content} />
-            <Cartas content={content} />
-            <Trilha content={content} />
-            <Cupons content={content} />
-            <BucketList content={content} />
-            <MatchPoint content={content} />
+            <NossoTempo content={content} tone={tone('night')} />
+            <SeteOndas content={content} tone={tone('night')} />
+            <Timeline content={content} tone={tone('night')} />
+            <Placar content={content} tone={tone('night')} />
+            {!fixo && (
+              <div className="amanhecer" aria-hidden="true">
+                <i />
+              </div>
+            )}
+            <Galeria tone={tone('dawn')} />
+            <Memoria content={content} tone={tone('dawn')} />
+            {!fixo && <div className="clareou" aria-hidden="true" />}
+            <Cartas content={content} tone={tone('day')} />
+            <Trilha content={content} tone={tone('day')} />
+            <Cupons content={content} tone={tone('day')} />
+            <BucketList content={content} tone={tone('day')} />
+            <MatchPoint content={content} tone={tone('day')} />
           </main>
           <Dock tideMode={tideMode} setTideMode={setTideMode} site={content.site} musicas={content.musicas ?? []} />
         </>

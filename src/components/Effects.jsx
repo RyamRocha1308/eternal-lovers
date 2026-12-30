@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { reducedMotion, beep } from '../lib.js';
+import { reducedMotion } from '../lib.js';
 
+const CORES = ['#ffd98a', '#ff7a6b', '#1c9fb0', '#ffffff', '#ff9fc0', '#14204f'];
 let uid = 0;
 
-// Camada global: confete/chuva de emojis, toast, saque e onda
+// Camada global: confete, chuva de emojis, toast e onda
 export default function Effects() {
   const [drops, setDrops] = useState([]);
   const [toasts, setToasts] = useState([]);
@@ -17,11 +18,12 @@ export default function Effects() {
         setToasts((t) => [...t, { id, msg: payload }]);
         setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3200);
       } else if (type === 'rain' || type === 'confetti') {
-        const emojis = type === 'confetti' ? ['💛', '🐚', '✨', '🌊', '🏐'] : [payload ?? '🏐'];
-        const n = reducedMotion() ? 6 : 36;
+        const papel = type === 'confetti';
+        const n = reducedMotion() ? 0 : papel ? 70 : 36;
         const batch = Array.from({ length: n }, () => ({
           id: ++uid,
-          e: emojis[Math.floor(Math.random() * emojis.length)],
+          e: papel ? null : (payload ?? '✨'),
+          cor: CORES[Math.floor(Math.random() * CORES.length)],
           left: Math.random() * 100,
           delay: Math.random() * 0.8,
           dur: 2 + Math.random() * 1.8,
@@ -29,10 +31,9 @@ export default function Effects() {
         }));
         setDrops((d) => [...d, ...batch]);
         setTimeout(() => setDrops((d) => d.filter((x) => !batch.includes(x))), 4800);
-      } else if (type === 'serve' || type === 'wave') {
-        if (type === 'serve') beep('whistle');
+      } else if (type === 'wave') {
         setOverlay(type);
-        setTimeout(() => setOverlay(null), type === 'wave' ? 3000 : 1500);
+        setTimeout(() => setOverlay(null), 3000);
       }
     };
     window.addEventListener('el-fx', on);
@@ -45,13 +46,12 @@ export default function Effects() {
         {drops.map((d) => (
           <span
             key={d.id}
-            className="drop"
-            style={{ left: d.left + '%', animationDelay: d.delay + 's', animationDuration: d.dur + 's', fontSize: d.size }}
+            className={'drop' + (d.e ? '' : ' papel')}
+            style={{ left: d.left + '%', animationDelay: d.delay + 's', animationDuration: d.dur + 's', fontSize: d.size, background: d.e ? undefined : d.cor }}
           >
             {d.e}
           </span>
         ))}
-        {overlay === 'serve' && <span className="serve-ball">🐚</span>}
         {overlay === 'wave' && <div className="big-wave" />}
       </div>
       <div className="toasts" role="status" aria-live="polite">

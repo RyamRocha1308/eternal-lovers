@@ -33,14 +33,14 @@ function Count({ to, go }) {
   return <>{texto ? to : v}</>;
 }
 
-export default function Placar({ content }) {
+export default function Placar({ content, tone }) {
   const [ref, seen] = useInView();
   const [saved, setSaved] = useLocalStorage('placar', {}); // { rotulo: valor ajustado }
 
   const change = (p, delta) => setSaved((s) => ({ ...s, [p.rotulo]: Math.max(0, (s[p.rotulo] ?? p.valor) + delta) }));
 
   return (
-    <Section id="placar" kicker="Em números" title="Nossos Números" className="dark">
+    <Section id="placar" tone={tone} title="Nossos números">
       <div className="scoreboard" ref={ref}>
         {content.placar.map((p) => {
           const valor = saved[p.rotulo] ?? p.valor;

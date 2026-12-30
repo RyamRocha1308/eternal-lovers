@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { sha256, useLocalStorage, beep } from '../lib.js';
-import { Wave } from './ui.jsx';
+import Fogos from './Fogos.jsx';
 
 export default function Portal({ site, onUnlock, serving }) {
   const [value, setValue] = useState('');
@@ -10,13 +10,9 @@ export default function Portal({ site, onUnlock, serving }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (await sha256(value.replace(/\D/g, '') || value).then((h) => h === site.senhaHash)) {
-      beep('whistle');
-      onUnlock();
-      return;
-    }
-    // aceita também a senha digitada como texto (ex.: nome de lugar)
-    if ((await sha256(value)) === site.senhaHash) {
+    // aceita só os números (21/04/26) ou a senha digitada como texto
+    const tentativas = await Promise.all([sha256(value.replace(/\D/g, '') || value), sha256(value)]);
+    if (tentativas.includes(site.senhaHash)) {
       beep('whistle');
       onUnlock();
       return;
@@ -30,38 +26,28 @@ export default function Portal({ site, onUnlock, serving }) {
   };
 
   return (
-    <div className={'portal' + (serving ? ' serving' : '')}>
-      <div className="portal-sun" aria-hidden="true" />
-      <h1 className="brand">Eternal Lovers</h1>
-      <p className="tagline">Você, o mar e eu.</p>
-
-      {!started ? (
-        <button className="ball-btn" onClick={() => setStarted(true)} aria-label="Toque para entrar">
-          <span className="ball">🐚</span>
-          <span>Toque para entrar</span>
-        </button>
-      ) : (
-        <form className="portal-form" onSubmit={submit}>
-          <label htmlFor="senha">{site.perguntaSenha}</label>
-          <input
-            id="senha"
-            autoFocus
-            inputMode="text"
-            autoComplete="off"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            placeholder="••••••"
-          />
-          <button className="btn" type="submit" disabled={!value}>
-            Entrar
+    <div className={'hero portal' + (serving ? ' serving' : '')} data-tone="night">
+      <Fogos />
+      <div className="mar" aria-hidden="true" />
+      <div className="hero-in">
+        <h1>Eternal Lovers</h1>
+        <p className="hero-sub">Você, o mar e eu.</p>
+        {!started ? (
+          <button className="btn" onClick={() => setStarted(true)}>
+            Toque para entrar
           </button>
-          {msg && <p className="portal-msg">{msg}</p>}
-        </form>
-      )}
-      {serving && <span className="serve-ball" aria-hidden="true">🐚</span>}
-      <div className="portal-waves" aria-hidden="true">
-        <Wave />
-        <Wave flip />
+        ) : (
+          <form className="portal-form" onSubmit={submit}>
+            <label htmlFor="senha">{site.perguntaSenha}</label>
+            <input id="senha" autoFocus inputMode="text" autoComplete="off" value={value} onChange={(e) => setValue(e.target.value)} placeholder="DDMMAA" />
+            <button className="btn" type="submit" disabled={!value || serving}>
+              Entrar
+            </button>
+            <p className="portal-msg" role="status">
+              {msg}
+            </p>
+          </form>
+        )}
       </div>
     </div>
   );

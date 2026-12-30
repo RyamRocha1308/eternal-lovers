@@ -1,21 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Modal, Icon } from './ui.jsx';
 
 export default function MusicModal({ site, musicas, onClose }) {
   const [current, setCurrent] = useState(null);
 
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="music-title" onClick={onClose}>
-      <article className="music-card" onClick={(e) => e.stopPropagation()}>
+    <Modal label="Nossa playlist" onClose={onClose} className="music-card">
         <header>
-          <h3 id="music-title">🎵 Nossa playlist</h3>
+          <h3>Nossa playlist</h3>
           <button className="icon-btn" onClick={onClose} aria-label="Fechar">
-            ✕
+            <Icon name="fechar" />
           </button>
         </header>
 
@@ -49,7 +43,6 @@ export default function MusicModal({ site, musicas, onClose }) {
         <a className="btn ghost" href={site.playlist} target="_blank" rel="noopener noreferrer">
           Abrir no Spotify
         </a>
-      </article>
-    </div>
+    </Modal>
   );
 }

@@ -1,5 +1,5 @@
 // Cache simples: o que for carregado uma vez funciona offline depois.
-const CACHE = 'eternal-lovers-v1';
+const CACHE = 'eternal-lovers-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {

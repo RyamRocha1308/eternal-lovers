@@ -41,12 +41,9 @@ export default function DatePicker({ value, inicio, extras, onConfirm, onClose }
   const step = (setter, v, delta, max) => setter((v + delta + max) % max);
 
   return (
-    <div className="modal dp-modal" role="dialog" aria-modal="true" aria-labelledby="dp-title" onClick={onClose}>
+    <div className="modal dp-modal" data-tone="day" role="dialog" aria-modal="true" aria-labelledby="dp-title" onClick={onClose}>
       <div className="dp" onClick={(e) => e.stopPropagation()}>
         <header className="dp-head">
-          <div className="dp-sun" aria-hidden="true">
-            ☀️
-          </div>
           <h3 id="dp-title">Quando vai ser?</h3>
           <button type="button" className="dp-x" onClick={onClose} aria-label="Fechar">
             ✕
@@ -153,7 +150,7 @@ export default function DatePicker({ value, inicio, extras, onConfirm, onClose }
             </div>
 
             <div className="dp-time" aria-label="Horário">
-              <span aria-hidden="true">🕐</span>
+              <span>Horário</span>
               <div className="dp-spin">
                 <button type="button" onClick={() => step(setHour, hour, 1, 24)} aria-label="Hora a mais">
                   ▲
@@ -180,7 +177,7 @@ export default function DatePicker({ value, inicio, extras, onConfirm, onClose }
                 Cancelar
               </button>
               <button type="button" className="btn" disabled={!day} onClick={() => onConfirm(`${day}T${pad(hour)}:${pad(minute)}`)}>
-                Confirmar ☀️
+                Confirmar
               </button>
             </div>
           </aside>

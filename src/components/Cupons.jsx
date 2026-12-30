@@ -1,7 +1,7 @@
 import { Section } from './ui.jsx';
 import { useLocalStorage, fx, waLink, beep } from '../lib.js';
 
-export default function Cupons({ content }) {
+export default function Cupons({ content, tone }) {
   // quantos usos restam de cada vale: começa com 2; ao restaurar, volta com 1
   const [left, setLeft] = useLocalStorage('cuponsQtd', {});
   const qty = (id) => left[id] ?? 2;
@@ -17,8 +17,8 @@ export default function Cupons({ content }) {
   };
 
   return (
-    <Section id="cupons" kicker="Cupons" title="Vale-Presente">
-      <p className="rules">
+    <Section id="cupons" tone={tone} title="Vale-presente">
+      <p className="intro">
         <strong>Regras:</strong> você começa com 2 de cada vale. Só pode restaurar se tiver usado todos, e aí cada vale volta com 1.
       </p>
       <div className="tickets">
@@ -34,7 +34,7 @@ export default function Cupons({ content }) {
                 <p>{c.descricao}</p>
               </div>
               <button className="btn" disabled={done} onClick={() => redeem(c)}>
-                {done ? 'Resgatado ✓' : 'Resgatar'}
+                {done ? 'Resgatado' : 'Resgatar'}
               </button>
             </article>
           );

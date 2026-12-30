@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Section } from './ui.jsx';
+import { Section, Modal } from './ui.jsx';
 import { useLocalStorage, toast, beep, fmtData } from '../lib.js';
 
-export default function Cartas({ content }) {
+export default function Cartas({ content, tone }) {
   const [open, setOpen] = useState(null);
   const [read, setRead] = useLocalStorage('cartas', []);
   const now = new Date();
@@ -19,30 +19,31 @@ export default function Cartas({ content }) {
   };
 
   return (
-    <Section id="cartas" kicker="Mensagem à sereia" title="Cartas">
+    <Section id="cartas" tone={tone} title="Cartas" intro="Mensagens à sereia. Abra a que você precisar.">
       <div className="bottles">
-        {content.cartas.map((c, i) => {
+        {content.cartas.map((c) => {
           const locked = c.liberaEm && new Date(c.liberaEm) > now;
           return (
-            <button key={c.id} data-tip={locked ? `Abre em ${fmtData(c.liberaEm)}` : undefined} className={'bottle' + (read.includes(c.id) ? ' read' : '')} style={{ animationDelay: i * 0.4 + 's' }} onClick={() => pick(c)}>
+            <button key={c.id} className={'bottle' + (read.includes(c.id) ? ' read' : '')} onClick={() => pick(c)}>
               <span className="bottle-ico">{locked ? '🔒' : '💌'}</span>
-              <span>{c.titulo}</span>
+              <span>
+                {c.titulo}
+                {locked && <small>Abre em {fmtData(c.liberaEm)}</small>}
+              </span>
             </button>
           );
         })}
       </div>
 
       {open && (
-        <div className="modal" role="dialog" aria-modal="true" aria-label={open.titulo} onClick={() => setOpen(null)}>
-          <article className="scroll-letter" onClick={(e) => e.stopPropagation()}>
+        <Modal label={open.titulo} onClose={() => setOpen(null)} className="letter">
             <h3>{open.titulo}</h3>
             <p className="handwritten">{open.texto}</p>
             {open.audio && <audio controls src={open.audio} />}
             <button className="btn" onClick={() => setOpen(null)}>
               Guardar a carta
             </button>
-          </article>
-        </div>
+        </Modal>
       )}
     </Section>
   );

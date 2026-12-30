@@ -16,6 +16,20 @@
     "musicaNossa": "https://open.spotify.com/playlist/2f5FS9TA2hasw6pXFpuMl4",
     "whatsappDela": "5585994214283"
   },
+  "anoNovo": {
+    "virada": "2027-01-01T00:00:00-03:00",
+    "ano": 2027,
+    "mensagem": "O ano virou e a melhor parte dele continua sendo você.",
+    "seteOndas": [
+      "Mais dias inteiros de praia, sem relógio.",
+      "Mais pores do sol com sorvete.",
+      "Paciência nos dias difíceis, dos dois lados.",
+      "Uma viagem só nossa, sem planejar nada.",
+      "Rir até chorar, muitas e muitas vezes.",
+      "Saúde para a gente e para quem a gente ama.",
+      "Você do meu lado quando 2028 chegar."
+    ]
+  },
   "timeline": [
     {
       "set": 1,
@@ -93,6 +107,118 @@
     }
   ],
   "galeria": [
+    {
+      "src": "fotos/19.webp",
+      "legenda": "Nosso Natal"
+    },
+    {
+      "src": "fotos/21.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/22.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/23.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/24.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/25.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/26.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/27.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/28.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/29.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/30.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/31.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/32.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/33.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/34.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/35.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/36.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/37.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/38.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/39.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/40.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/41.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/42.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/43.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/44.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/45.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/46.webp",
+      "legenda": "Nós dois"
+    },
+    {
+      "src": "fotos/47.webp",
+      "legenda": "Nós dois"
+    },
     {
       "src": "fotos/02.webp",
       "legenda": "Pôr do sol perfeito",
@@ -301,14 +427,50 @@
       "correta": 2
     }
   ],
-  "memoria": [
-    "🏐",
-    "🌊",
-    "🐚",
-    "🌅",
-    "🍦",
-    "🏖️"
-  ],
+  "memoria": {
+    "parecidas": [
+      [
+        "fotos/07.webp",
+        "fotos/10.webp"
+      ],
+      [
+        "fotos/08.webp",
+        "fotos/09.webp"
+      ],
+      [
+        "fotos/16.webp",
+        "fotos/17.webp"
+      ],
+      [
+        "fotos/26.webp",
+        "fotos/27.webp"
+      ],
+      [
+        "fotos/30.webp",
+        "fotos/31.webp"
+      ],
+      [
+        "fotos/32.webp",
+        "fotos/33.webp"
+      ],
+      [
+        "fotos/34.webp",
+        "fotos/35.webp"
+      ],
+      [
+        "fotos/36.webp",
+        "fotos/37.webp"
+      ],
+      [
+        "fotos/38.webp",
+        "fotos/40.webp"
+      ],
+      [
+        "fotos/44.webp",
+        "fotos/45.webp"
+      ]
+    ]
+  },
   "rally": {
     "metas": [
       {

@@ -1,8 +1,11 @@
 import { useState } from 'react';
-import { Section, Photo } from './ui.jsx';
+import { Section, Photo, Modal } from './ui.jsx';
 import { fmtData } from '../lib.js';
 
-export default function Timeline({ content }) {
+// textos de exemplo do content.json não aparecem para ela
+const pronto = (t) => t && !/^(escreva aqui|conte a história)/i.test(t);
+
+export default function Timeline({ content, tone }) {
   const [open, setOpen] = useState(null);
   const sets = content.timeline.reduce((acc, m) => {
     (acc[m.set] ??= []).push(m);
@@ -10,19 +13,20 @@ export default function Timeline({ content }) {
   }, {});
 
   return (
-    <Section id="temporada" kicker="Capítulos" title="Nossa História">
+    <Section id="temporada" tone={tone} title="Nossa história">
       {Object.entries(sets).map(([set, marcos]) => (
         <div key={set} className="set">
-          <h3 className="set-title">{content.sets[set - 1] ?? `Capítulo ${set}`}</h3>
+          <h3>{content.sets[set - 1] ?? `Capítulo ${set}`}</h3>
           <ol className="timeline">
             {marcos.map((m) => (
               <li key={m.data + m.titulo} className={m.ace ? 'ace' : ''}>
                 <button onClick={() => setOpen(m)} className="tl-card">
-                  <span className="tl-ico">{m.icone}</span>
-                  <span className="tl-date">{fmtData(m.data)}</span>
-                  <strong>{m.titulo}</strong>
-                  <span>{m.texto}</span>
-                  {m.ace && <em className="ace-tag">✨ especial</em>}
+                  <Photo src={m.foto} alt="" emoji={m.icone} className="tl-foto" />
+                  <span className="tl-txt">
+                    <span className="tl-date">{fmtData(m.data)}</span>
+                    <strong>{m.titulo}</strong>
+                    <span>{m.texto}</span>
+                  </span>
                 </button>
               </li>
             ))}
@@ -31,17 +35,15 @@ export default function Timeline({ content }) {
       ))}
 
       {open && (
-        <div className="modal" role="dialog" aria-modal="true" aria-label={open.titulo} onClick={() => setOpen(null)}>
-          <article className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <Photo src={open.foto} alt={open.titulo} emoji={open.icone} className="modal-photo" />
-            <p className="tl-date">{fmtData(open.data)}</p>
-            <h3>{open.titulo}</h3>
-            <p>{open.detalhe}</p>
-            <button className="btn" onClick={() => setOpen(null)}>
-              Fechar
-            </button>
-          </article>
-        </div>
+        <Modal label={open.titulo} onClose={() => setOpen(null)}>
+          <Photo src={open.foto} alt={open.titulo} emoji={open.icone} className="modal-photo" />
+          <p className="tl-date">{fmtData(open.data)}</p>
+          <h3>{open.titulo}</h3>
+          <p>{pronto(open.detalhe) ? open.detalhe : open.texto}</p>
+          <button className="btn" onClick={() => setOpen(null)}>
+            Fechar
+          </button>
+        </Modal>
       )}
     </Section>
   );

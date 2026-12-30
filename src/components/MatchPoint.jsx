@@ -1,23 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Section } from './ui.jsx';
+import { useState } from 'react';
+import { Section, Modal } from './ui.jsx';
 import { fx, beep } from '../lib.js';
 
-export default function MatchPoint({ content }) {
+export default function MatchPoint({ content, tone }) {
   const { matchPoint } = content;
   const [yes, setYes] = useState(false);
   const [no, setNo] = useState(false);
   const [yesModal, setYesModal] = useState(false);
-
-  useEffect(() => {
-    if (!no && !yesModal) return;
-    const onKey = (e) => {
-      if (e.key !== 'Escape') return;
-      setNo(false);
-      setYesModal(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [no, yesModal]);
 
   const refuse = () => {
     beep('whistle');
@@ -33,12 +22,7 @@ export default function MatchPoint({ content }) {
   };
 
   return (
-    <Section id="match" kicker="Para você" title="A última página" className="final">
-      <div className="scoreboard-final" aria-hidden="true">
-        <span>NÓS</span>
-        <span className="blink">∞ × 0</span>
-        <span>O MUNDO</span>
-      </div>
+    <Section id="match" tone={tone} title="A última página" className="final">
       <article className="final-letter">
         {matchPoint.carta.split('\n\n').map((p, i) => (
           <p key={i} className="handwritten">
@@ -55,7 +39,7 @@ export default function MatchPoint({ content }) {
           <button className="btn" onClick={() => accept()}>
             Sim
           </button>
-          <button className="btn hot" onClick={() => accept()}>
+          <button className="btn" onClick={() => accept()}>
             Com certeza
           </button>
           <button
@@ -67,30 +51,26 @@ export default function MatchPoint({ content }) {
         </div>
       )}
       {yesModal && (
-        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="yes-title" onClick={() => setYesModal(false)}>
-          <article className="no-card" onClick={(e) => e.stopPropagation()}>
+        <Modal label="Uhuuuuu" onClose={() => setYesModal(false)} className="center">
             <span className="no-ico" aria-hidden="true">
               🎉
             </span>
-            <h3 id="yes-title">Uhuuuuu</h3>
+            <h3>Uhuuuuu</h3>
             <button className="btn" autoFocus onClick={() => setYesModal(false)}>
               💛
             </button>
-          </article>
-        </div>
+          </Modal>
       )}
       {no && (
-        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="no-title" onClick={() => setNo(false)}>
-          <article className="no-card" onClick={(e) => e.stopPropagation()}>
+        <Modal label="Resposta" onClose={() => setNo(false)} className="center">
             <span className="no-ico" aria-hidden="true">
               💛
             </span>
-            <h3 id="no-title">Foda-se, vai continuar sim</h3>
+            <h3>Foda-se, vai continuar sim</h3>
             <button className="btn" autoFocus onClick={() => setNo(false)}>
               Tá bom, eu continuo 😌
             </button>
-          </article>
-        </div>
+          </Modal>
       )}
     </Section>
   );

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Section } from './ui.jsx';
+import { Section, Icon } from './ui.jsx';
 import { useLocalStorage, waLink, fx } from '../lib.js';
 
-export default function BucketList({ content }) {
+export default function BucketList({ content, tone }) {
   const [done, setDone] = useLocalStorage('bucket-done', []);
   const [extras, setExtras] = useLocalStorage('bucket-extras', []);
   const [edits, setEdits] = useLocalStorage('bucket-edits', {}); // { id: texto novo } para itens do content.json
@@ -58,10 +58,10 @@ export default function BucketList({ content }) {
   };
 
   return (
-    <Section id="saques" kicker="Sonhos" title="Próximas Aventuras" className="dark">
-      <div className="water" data-tip="Quanto da lista já vivemos" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso da lista">
-        <div className="water-fill" style={{ height: pct + '%' }} />
-        <span>{pct}%</span>
+    <Section id="saques" tone={tone} title="Próximas aventuras">
+      <div className="water" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progresso da lista">
+        <div className="water-fill" style={{ transform: `scaleX(${pct / 100})` }} />
+        <span>{pct}% já vivido</span>
       </div>
 
       {items.length === 0 && <p className="muted">A lista está vazia. Que tal sonhar uma nova aventura?</p>}
@@ -72,10 +72,10 @@ export default function BucketList({ content }) {
               <form className="bucket-row edit" onSubmit={saveEdit}>
                 <input autoFocus value={editing.texto} onChange={(e) => setEditing({ id: i.id, texto: e.target.value })} aria-label="Editar aventura" />
                 <button className="icon-btn ok" data-tip="Salvar" type="submit" aria-label="Salvar">
-                  ✓
+                  <Icon name="ok" />
                 </button>
                 <button className="icon-btn" data-tip="Cancelar" type="button" onClick={() => setEditing(null)} aria-label="Cancelar">
-                  ✕
+                  <Icon name="fechar" />
                 </button>
               </form>
             ) : (
@@ -90,16 +90,16 @@ export default function BucketList({ content }) {
                       Excluir?
                     </button>
                     <button className="icon-btn" data-tip="Cancelar" onClick={() => setConfirmId(null)} aria-label="Cancelar">
-                      ✕
+                      <Icon name="fechar" />
                     </button>
                   </>
                 ) : (
                   <>
                     <button className="icon-btn" data-tip="Editar" onClick={() => setEditing({ id: i.id, texto: i.texto })} aria-label={`Editar: ${i.texto}`}>
-                      ✏️
+                      <Icon name="editar" />
                     </button>
                     <button className="icon-btn" data-tip="Excluir" onClick={() => setConfirmId(i.id)} aria-label={`Excluir: ${i.texto}`}>
-                      🗑️
+                      <Icon name="lixo" />
                     </button>
                   </>
                 )}
@@ -125,7 +125,7 @@ export default function BucketList({ content }) {
           {showSug && sugestoes.length > 0 && (
             <ul id="sug-list" className="sug-list" role="listbox" aria-label="Sugestões de sonhos">
               <li className="sug-head" aria-hidden="true">
-                ✨ Ideias para vocês
+                Ideias para vocês
               </li>
               {sugestoes.map((s) => (
                 <li key={s} role="option">
@@ -141,8 +141,8 @@ export default function BucketList({ content }) {
           Adicionar
         </button>
       </form>
-      <button className="btn ghost gold" onClick={send}>
-        Enviar pro meu amor 💬
+      <button className="btn ghost" onClick={send}>
+        Enviar pro meu amor
       </button>
     </Section>
   );
