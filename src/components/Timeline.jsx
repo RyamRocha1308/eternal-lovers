@@ -21,7 +21,6 @@ export default function Timeline({ content, tone }) {
             {marcos.map((m) => (
               <li key={m.data + m.titulo} className={m.ace ? 'ace' : ''}>
                 <button onClick={() => setOpen(m)} className="tl-card">
-                  <Photo src={m.foto} alt="" emoji={m.icone} className="tl-foto" />
                   <span className="tl-txt">
                     <span className="tl-date">{fmtData(m.data)}</span>
                     <strong>{m.titulo}</strong>
