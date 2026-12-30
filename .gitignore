@@ -1,6 +1,41 @@
+# dependências e build
 node_modules/
 dist/
+dist-ssr/
+.vite/
+*.local
+*.tsbuildinfo
+coverage/
+
+# segredos
 .env
-.DS_Store
-*.log
+.env.*
+!.env.example
+*.pem
+*.key
+
+# fotos originais (o site usa só os recortes de public/fotos)
 fotos-originais/
+*.heic
+*.HEIC
+*.heif
+*.HEIF
+# foto do WhatsApp ainda sem recorte
+public/fotos/WhatsApp*
+
+# logs e temporários
+*.log
+*.tmp
+*.bak
+
+# sistema e editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Claude Code: configuração só desta máquina
+.claude/settings.local.json
+.claude/worktrees/

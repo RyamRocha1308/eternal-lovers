@@ -14,7 +14,7 @@ npm run build    # gera dist/
 
 - `site`: nomes, data de início, WhatsApp (`55DDDNÚMERO`), playlist/música do Spotify, próximo encontro.
 - **Senha**: padrão `210426`. Para trocar: `npm run hash -- 150324` e cole o resultado em `site.senhaHash`. (É só uma portinha de brincadeira — o hash fica no código.)
-- **Fotos**: solte em `public/fotos/` (JPG, PNG ou WebP; HEIC não) e elas entram sozinhas no álbum e no jogo da memória no próximo build. `galeria` só define a ordem e a descrição. `public/fotos/mini/` guarda recortes quadrados opcionais, com o mesmo nome da foto, usados no jogo. Os arquivos originais ficam em `fotos-originais/`, fora do Git e do site.
+- **Fotos**: solte em `public/fotos/` (JPG, PNG ou WebP; HEIC não; arquivos com nome `WhatsApp...` não vão para o Git, renomeie depois de recortar) e elas entram sozinhas no álbum e no jogo da memória no próximo build. `galeria` só define a ordem e a descrição. `public/fotos/mini/` guarda recortes quadrados opcionais, com o mesmo nome da foto, usados no jogo. Os arquivos originais ficam em `fotos-originais/`, fora do Git e do site.
 - **Ano-Novo** (`anoNovo`): hora da virada, mensagem depois da meia-noite e os sete pedidos das ondas.
 - **Jogo da memória**: 10 pares sorteados da pasta a cada partida. `memoria.parecidas` lista fotos quase iguais, que nunca caem juntas.
 - `datasImportantes` (opcional): datas suas que aparecem no calendário do próximo encontro, ex. `{ "data": "10-05", "nome": "Aniversário da Sofya" }` (MM-DD = todo ano; AAAA-MM-DD = uma vez).
